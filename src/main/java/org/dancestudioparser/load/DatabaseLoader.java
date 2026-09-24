@@ -71,7 +71,11 @@ public class DatabaseLoader {
                 connection.commit();
 
             } catch (Exception e) {
-                connection.rollback();
+                try {
+                    connection.rollback();
+                } catch (SQLException rollbackException) {
+                    e.addSuppressed(rollbackException);
+                }
                 throw e;
             }
         }
@@ -82,13 +86,13 @@ public class DatabaseLoader {
         try (Statement statement = connection.createStatement()) {
             statement.executeUpdate("""
             TRUNCATE TABLE
-                ds_example_prices,
-                ds_example_styles,
-                ds_example_teachers,
-                ds_example_branches,
-                ds_example_levels,
-                ds_example_workshops,
-                ds_example_schedules
+                mdcnrg_prices,
+                mdcnrg_styles,
+                mdcnrg_teachers,
+                mdcnrg_branches,
+                mdcnrg_levels,
+                mdcnrg_workshops,
+                mdcnrg_schedules
             CASCADE
             """);
         }
